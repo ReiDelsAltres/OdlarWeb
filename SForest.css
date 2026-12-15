@@ -1,6 +1,7 @@
 body {
     isolation: isolate;
     min-height: 100vh;
+    background: var(--photo-background) url("assets/IMG.jpg") center / cover fixed;
 }
 
 .forest-background {
@@ -19,8 +20,7 @@ body {
 }
 
 .forest-background img,
-.forest-background::before,
-.forest-background::after {
+.forest-background::before {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -63,15 +63,30 @@ body {
     animation-delay: var(--forest-offset);
 }
 
-.forest-background::after {
-    z-index: 2;
+body::after {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
     content: "";
-    background: linear-gradient(180deg, var(--photo-shade), var(--forest-veil) 57%, var(--photo-shade));
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, var(--vignette-color) 8%, transparent 50%, var(--vignette-color) 92%),
+        linear-gradient(180deg, var(--vignette-color), var(--forest-veil) 150px, transparent 65%);
+    opacity: calc((var(--vignette-min) + var(--vignette-max)) / 2);
+    animation: forest-vignette 10s ease-in-out infinite;
+    animation-delay: var(--forest-offset, 0s);
 }
 
 .forest-background[data-motion="off"] img + img,
-.forest-background[data-motion="off"]::before {
+.forest-background[data-motion="off"]::before,
+body:has(> .forest-background[data-motion="off"])::after {
     animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body:not(:has(> .forest-background[data-motion="on"]))::after {
+        animation: none;
+    }
 }
 
 @keyframes forest-season {
@@ -103,5 +118,15 @@ body {
     76% {
         background-position: 35% 60%, 100% 56%;
         opacity: 0.64;
+    }
+}
+
+@keyframes forest-vignette {
+    0%, 100% {
+        opacity: var(--vignette-min);
+    }
+
+    50% {
+        opacity: var(--vignette-max);
     }
 }

@@ -2,9 +2,10 @@ const forest = document.createElement('div');
 forest.className = 'forest-background';
 forest.setAttribute('aria-hidden', 'true');
 
-for (const source of ['/assets/IMG.jpg', '/assets/about/autumn.jpg', '/assets/about/winter.jpg', '/assets/about/spring.jpg']) {
+const assets = new URL('../assets/', document.currentScript.src);
+for (const source of ['IMG.jpg', 'about/autumn.jpg', 'about/winter.jpg', 'about/spring.jpg']) {
     const image = document.createElement('img');
-    image.src = source;
+    image.src = new URL(source, assets);
     image.alt = '';
     forest.appendChild(image);
 }
@@ -25,7 +26,7 @@ function setForestMotion() {
     const enabled = motionPreference ? motionPreference === 'on' : !reducedMotion.matches;
 
     if (enabled && forest.dataset.motion !== 'on') {
-        forest.style.setProperty('--forest-offset', (forestStart - Date.now()) + 'ms');
+        document.body.style.setProperty('--forest-offset', (forestStart - Date.now()) + 'ms');
     }
 
     forest.dataset.motion = enabled ? 'on' : 'off';

@@ -11,8 +11,10 @@
     --hover-color: #895039;
     --inverse-color: #f8f6ec;
     --photo-background: #172622;
-    --photo-shade: rgb(16 28 26 / 68%);
-    --forest-veil: rgb(16 28 26 / 44%);
+    --forest-veil: rgb(16 28 26 / 30%);
+    --vignette-color: #101c16;
+    --vignette-min: 0.4;
+    --vignette-max: 0.6;
     --calculator-outline-color: #9b513e;
 
     --font-family: system-ui, sans-serif;

@@ -25,15 +25,17 @@
 
 .calculator-submit {
     margin-left: 99px;
-    width: 185px;
+    width: min(185px, calc(100% - 99px));
 }
 
 .calculator-result {
     display: flex;
     height: 40px;
     width: 282px;
+    max-width: 100%;
     border: 1px solid var(--text-color);
     background: var(--surface-color);
+    color: var(--text-color);
     margin-top: 2px;
 }
 
@@ -46,9 +48,7 @@
     width: 10px;
 }
 .calculator-page {
-    margin-block: var(--page-padding);
     padding: clamp(12px, 4vw, 38px);
-    border-radius: var(--panel-radius);
-    background: var(--surface-color);
+    color: var(--inverse-color);
 }
 
