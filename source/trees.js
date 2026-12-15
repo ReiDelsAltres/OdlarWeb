@@ -39,13 +39,14 @@ function showTrees(trees) {
 
     for (const tree of trees) {
         const card = document.createElement('article');
-        card.className = 'tree-card';
+        card.className = 'catalog-card tree-card';
 
         const image = treeImage(tree);
+        image.className = 'catalog-image';
         image.loading = 'lazy';
 
         const content = document.createElement('div');
-        content.className = 'tree-card-content';
+        content.className = 'catalog-content';
 
         const title = document.createElement('h2');
         title.textContent = tree.name;

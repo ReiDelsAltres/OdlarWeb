@@ -1,0 +1,107 @@
+body {
+    isolation: isolate;
+    min-height: 100vh;
+}
+
+.forest-background {
+    --forest-cycle: 32s;
+    --forest-green: rgb(70 183 110 / 68%);
+    --forest-amber: rgb(239 142 51 / 76%);
+    --forest-blue: rgb(116 175 247 / 72%);
+    --forest-rose: rgb(202 148 210 / 54%);
+
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--photo-background);
+}
+
+.forest-background img,
+.forest-background::before,
+.forest-background::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.forest-background img {
+    object-fit: cover;
+    object-position: 50% 45%;
+}
+
+.forest-background img + img {
+    opacity: 0;
+    animation: forest-season var(--forest-cycle) ease-in-out infinite;
+    animation-delay: calc(var(--forest-offset) + var(--season-start) - var(--forest-cycle));
+}
+
+.forest-background img:nth-child(2) {
+    --season-start: 3s;
+}
+
+.forest-background img:nth-child(3) {
+    --season-start: 10s;
+}
+
+.forest-background img:nth-child(4) {
+    --season-start: 17s;
+}
+
+.forest-background::before {
+    z-index: 1;
+    content: "";
+    background:
+        radial-gradient(ellipse at center, var(--forest-rose), transparent 54%) 80% 20% / 125% 160%,
+        linear-gradient(120deg, var(--forest-green) 7%, var(--forest-amber) 32%,
+            var(--forest-blue) 62%, var(--forest-green) 91%) 0% 50% / 285% 160%;
+    mix-blend-mode: screen;
+    opacity: 0.46;
+    animation: forest-light var(--forest-cycle) linear infinite;
+    animation-delay: var(--forest-offset);
+}
+
+.forest-background::after {
+    z-index: 2;
+    content: "";
+    background: linear-gradient(180deg, var(--photo-shade), var(--forest-veil) 57%, var(--photo-shade));
+}
+
+.forest-background[data-motion="off"] img + img,
+.forest-background[data-motion="off"]::before {
+    animation: none;
+}
+
+@keyframes forest-season {
+    0%, 46.875%, 100% {
+        opacity: 0;
+    }
+
+    12.5%, 34.375% {
+        opacity: 1;
+    }
+}
+
+@keyframes forest-light {
+    0%, 100% {
+        background-position: 80% 20%, 0% 50%;
+        opacity: 0.46;
+    }
+
+    26% {
+        background-position: 22% 72%, 34% 68%;
+        opacity: 0.67;
+    }
+
+    52% {
+        background-position: 75% 30%, 69% 36%;
+        opacity: 0.55;
+    }
+
+    76% {
+        background-position: 35% 60%, 100% 56%;
+        opacity: 0.64;
+    }
+}

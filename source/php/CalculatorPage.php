@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="/Stheme.css">
     <link rel="stylesheet" href="/Snavs.css">
     <link rel="stylesheet" href="/SBody.css">
+    <link rel="stylesheet" href="/SForest.css">
+    <link rel="stylesheet" href="/SComponents.css">
+    <link rel="stylesheet" href="/SCalculator.css">
+    <script src="/source/forest.js" defer></script>
     <script src="/source/nav.js" defer></script>
 </head>
 
@@ -25,13 +29,13 @@
     }
     ?>
 
-    <div class="navbar" id="menu">
-        <a id="logo" class="navs-logo" href="/index.html">
-            <img src="/assets/logo.png" width="35" height="35" alt="Logo">
-            <span id="logo-text">Главная</span>
+    <nav class="navbar" id="menu" aria-label="Основное меню">
+        <a id="logo" class="navs-logo" aria-label="ForeSTore — главная" href="/index.html">
+            <img src="/assets/logo.png" width="35" height="35" alt="">
+            <span>ForeSTore</span>
         </a>
-    </div>
-    <div class="page">
+    </nav>
+    <div class="page calculator-page">
         <div>
             firstNum: 8;
             secondNum: 3;

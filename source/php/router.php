@@ -10,7 +10,7 @@ if ($path === '/CalculatorPage.php') {
     return true;
 }
 
-if (in_array($path, $pages, true) || preg_match('~^/(?:S[A-Za-z]+\.css|source/[a-z]+\.js|assets/(?:gallery/)?[A-Za-z0-9_. ,()-]+\.(?:png|jpe?g|svg))$~iD', $path)) {
+if (in_array($path, $pages, true) || preg_match('~^/(?:S[A-Za-z]+\.css|source/[a-z]+\.js|assets/(?:(?:about|gallery)/)?[A-Za-z0-9_. ,()-]+\.(?:png|jpe?g|svg))$~iD', $path)) {
     return false;
 }
 

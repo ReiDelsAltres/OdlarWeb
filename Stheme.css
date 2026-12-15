@@ -1,35 +1,39 @@
 :root {
-    --canvas-color: #262626;
-    --bg-color: #ACBFA4;
-    --surface-color: #E2E8CE;
-    --text-color: #262626;
-    --link-color: #293B25;
-    --field-color: honeydew;
-    --border-color: #586551;
-    --image-color: #D2DCCB;
-    --hover-color: #FF7F11;
-    --calculator-outline-color: #F00;
-    --calculator-result-color: #FFF;
+    --bg-color: #e9eddf;
+    --surface-color: #fffdf7;
+    --text-color: #202b22;
+    --muted-color: #566352;
+    --link-color: #35503b;
+    --field-color: #fffdf7;
+    --border-color: #c9cbbc;
+    --image-color: #d8ddce;
+    --accent-color: #365340;
+    --hover-color: #895039;
+    --inverse-color: #f8f6ec;
+    --photo-background: #172622;
+    --photo-shade: rgb(16 28 26 / 68%);
+    --forest-veil: rgb(16 28 26 / 44%);
+    --calculator-outline-color: #9b513e;
 
     --font-family: system-ui, sans-serif;
-    --title-size: clamp(1.8rem, 4vw, 2.6rem);
-    --subtitle-size: 1.25rem;
-    --brand-size: clamp(2.4rem, 7vw, 3.5rem);
-    --line-height: 1.5;
+    --heading-family: Georgia, serif;
+    --title-size: clamp(2.4rem, 6vw, 4.6rem);
+    --subtitle-size: clamp(1.65rem, 3vw, 2.5rem);
+    --brand-size: clamp(2.85rem, 7.5vw, 6.4rem);
+    --line-height: 1.55;
 
-    --panel-radius: 10px;
-    --control-radius: 7px;
-    --nav-radius: 20px;
-    --nav-item-radius: 40px;
-    --page-margin: 10px 0;
-    --page-padding: clamp(14px, 4vw, 28px);
-    --card-gap: 14px;
-    --form-width: 310px;
-    --form-gap: 7px;
-    --control-padding: 6px 8px;
+    --content-width: 1160px;
+    --page-gutter: clamp(18px, 5vw, 64px);
+    --page-padding: clamp(36px, 7vw, 92px);
+    --panel-radius: 4px;
+    --control-radius: 3px;
+    --card-gap: clamp(16px, 3vw, 30px);
+    --form-width: 360px;
+    --form-gap: 10px;
+    --control-padding: 11px 16px;
     --disabled-opacity: 0.55;
 
     font-family: var(--font-family);
-    color: var(--surface-color);
-    background: var(--canvas-color);
+    color: var(--text-color);
+    background: var(--photo-background);
 }

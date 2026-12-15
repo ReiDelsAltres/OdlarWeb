@@ -1,0 +1,54 @@
+.calculator-example {
+    width: 200px;
+    border: 1px solid var(--calculator-outline-color);
+}
+
+.calculator-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.calculator-fields input {
+    color: var(--text-color);
+    background: var(--field-color);
+    border-color: var(--border-color);
+}
+
+.calculator-fields input[name="firstnum"] {
+    margin-left: 23px;
+}
+
+.calculator-fields input[name="secondnum"] {
+    margin-left: 1px;
+}
+
+.calculator-submit {
+    margin-left: 99px;
+    width: 185px;
+}
+
+.calculator-result {
+    display: flex;
+    height: 40px;
+    width: 282px;
+    border: 1px solid var(--text-color);
+    background: var(--surface-color);
+    margin-top: 2px;
+}
+
+.calculator-result span {
+    margin: auto;
+}
+
+.calculator-result span:first-child {
+    margin-left: 5px;
+    width: 10px;
+}
+.calculator-page {
+    margin-block: var(--page-padding);
+    padding: clamp(12px, 4vw, 38px);
+    border-radius: var(--panel-radius);
+    background: var(--surface-color);
+}
+

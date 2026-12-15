@@ -7,25 +7,43 @@
     <link rel="stylesheet" href="Stheme.css">
     <link rel="stylesheet" href="Snavs.css">
     <link rel="stylesheet" href="SBody.css">
+    <link rel="stylesheet" href="SForest.css">
+    <link rel="stylesheet" href="SAbout.css">
+    <script src="source/forest.js" defer></script>
     <script src="source/nav.js" defer></script>
 </head>
 <body>
-    <div class="navbar" id="menu">
-        <a id="logo" class="navs-logo" href="index.html">
+    <nav class="navbar" id="menu" aria-label="Основное меню">
+        <a id="logo" class="navs-logo" aria-label="ForeSTore — главная" href="index.html">
             <img src="assets/logo.png" width="35" height="35" alt="">
-            <span id="logo-text">Главная</span>
+            <span>ForeSTore</span>
         </a>
-    </div>
-    <main class="page">
+    </nav>
+    <main class="page about-page">
         <h1>О сайте</h1>
-        <p>ForeSTore — магазин саженцев и бестиарий деревьев.</p>
-        <h2>Фотографии карусели</h2>
-        <ul>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Oak_tree_quercus_robur.jpg">Дуб, Fiona Storey</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Betula_pendula_tree.jpg">Берёза, -col-</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Pinus_sylvestris_tree.jpg">Сосна, USDA-NRCS PLANTS Database</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Picea_abies_single_tree.jpg">Ель, Borealis55</a></li>
-        </ul>
+        <div class="about-panel">
+            <p class="about-intro">В ForeSTore можно <a href="ShopPage.html">выбрать саженцы</a> для сада и узнать, как распознавать деревья, по фотографиям и описаниям в <a href="GalleryPage.html">бестиарии</a>.</p>
+            <label class="about-motion">
+                <input id="forest-motion" type="checkbox">
+                Анимация фона
+            </label>
+            <details class="about-credits">
+                <summary>Фотографии и лицензии</summary>
+                <h2>Лес в разные сезоны</h2>
+                <ul>
+                    <li><a href="https://commons.wikimedia.org/wiki/File:Autumn_forest.jpg">Осень, MWolf89</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+                    <li><a href="https://commons.wikimedia.org/wiki/File:Winter_landscape_of_Carpathian_forest.jpg">Зима, AS Photography</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+                    <li><a href="https://commons.wikimedia.org/wiki/File:Fagus_grandifolia_Forest_in_Spring_-_Flickr_-_treegrow.jpg">Весна, Katja Schulz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+                </ul>
+                <h2>Фотографии карусели</h2>
+                <ul>
+                    <li><a href="https://commons.wikimedia.org/wiki/File:Oak_tree_quercus_robur.jpg">Дуб, Fiona Storey</a></li>
+                    <li><a href="https://commons.wikimedia.org/wiki/File:Betula_pendula_tree.jpg">Берёза, -col-</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+                    <li><a href="https://commons.wikimedia.org/wiki/File:Pinus_sylvestris_tree.jpg">Сосна, USDA-NRCS PLANTS Database</a></li>
+                    <li><a href="https://commons.wikimedia.org/wiki/File:Picea_abies_single_tree.jpg">Ель, Borealis55</a></li>
+                </ul>
+            </details>
+        </div>
     </main>
 </body>
 </html>

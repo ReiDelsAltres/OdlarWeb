@@ -1,0 +1,49 @@
+#order-form fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+#status:not(:empty) {
+    width: fit-content;
+    padding: 8px 12px;
+    border-radius: var(--control-radius);
+    background: var(--surface-color);
+}
+
+.product-price {
+    color: var(--link-color);
+    font-weight: 600;
+}
+
+.product label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.product input {
+    width: 5rem;
+}
+
+.order {
+    display: grid;
+    justify-items: start;
+    gap: var(--form-gap);
+    margin-top: var(--card-gap);
+    padding: clamp(18px, 4vw, 36px);
+    border-radius: var(--panel-radius);
+    background: var(--bg-color);
+}
+
+.order .field {
+    width: min(100%, var(--form-width));
+}
+
+.order output {
+    margin-bottom: 8px;
+    font: var(--subtitle-size) / 1.1 var(--heading-family);
+}

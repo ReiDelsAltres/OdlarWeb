@@ -1,0 +1,21 @@
+#trees {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+}
+
+.trees-status {
+    width: fit-content;
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: var(--control-radius);
+    background: var(--surface-color);
+}
+
+.tree-card p {
+    margin: 0;
+    color: var(--muted-color);
+}
+
+.tree-card a {
+    margin-top: auto;
+    font-size: 0.85rem;
+}

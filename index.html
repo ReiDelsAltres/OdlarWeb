@@ -9,34 +9,43 @@
     <link rel="stylesheet" href="Stheme.css">
     <link rel="stylesheet" href="Snavs.css">
     <link rel="stylesheet" href="SBody.css">
+    <link rel="stylesheet" href="SForest.css">
+    <link rel="stylesheet" href="SComponents.css">
+    <link rel="stylesheet" href="SHome.css">
 
+    <script src="source/forest.js" defer></script>
     <script src="source/nav.js" defer></script>
     <script src="source/trees.js" defer></script>
 </head>
 
 <body>
-    <div class="navbar" id="menu">
-        <a id="logo" class="navs-logo" href="index.html">
-            <img src="assets/logo.png" width="35" height="35" alt="">
-            <span id="logo-text">Главная</span>
-        </a>
-    </div>
-    <main>
-        <div class="page">
-            <h1 class="name">ForeSTore</h1>
-            <p class="intro">Магазин саженцев и бестиарий деревьев</p>
+    <header class="home-header">
+        <nav class="navbar" id="menu" aria-label="Основное меню">
+            <a id="logo" class="navs-logo" aria-label="ForeSTore — главная" href="index.html">
+                <img src="assets/logo.png" width="35" height="35" alt="">
+                <span>ForeSTore</span>
+            </a>
+        </nav>
+        <div class="page hero">
+            <h1>Деревья для сада</h1>
+            <p>Магазин саженцев и бестиарий деревьев</p>
+            <a class="button" href="ShopPage.html">Выбрать саженец</a>
         </div>
-        <div class="page">
-            <h2>Деревья в магазине</h2>
-            <div id="carousel" class="carousel">
-                <button id="prev" type="button" aria-label="Предыдущее фото" disabled>&lt;</button>
-                <div id="slide" aria-live="polite">
-                    <p class="trees-status">Загрузка фотографий…</p>
-                </div>
-                <button id="next" type="button" aria-label="Следующее фото" disabled>&gt;</button>
+    </header>
+    <main class="page">
+        <div class="selection-heading">
+            <h2 id="selection-title">Деревья в магазине</h2>
+            <a href="GalleryPage.html">Открыть бестиарий</a>
+        </div>
+        <section id="carousel" class="carousel" aria-labelledby="selection-title">
+            <div id="slide" aria-live="polite">
+                <p class="trees-status">Загрузка фотографий…</p>
             </div>
-            <a class="shop-link" href="ShopPage.html">Перейти в магазин</a>
-        </div>
+            <div class="carousel-controls">
+                <button id="prev" type="button" aria-label="Предыдущее фото" disabled>←</button>
+                <button id="next" type="button" aria-label="Следующее фото" disabled>→</button>
+            </div>
+        </section>
     </main>
 </body>
 

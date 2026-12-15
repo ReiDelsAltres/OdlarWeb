@@ -1,47 +1,52 @@
 .navbar {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
-    background-color: var(--bg-color);
-    padding: 4px 10px;
-    border-radius: var(--nav-radius);
+    align-items: center;
+    gap: 4px clamp(14px, 3vw, 36px);
+    min-height: 76px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--inverse-color);
 }
 
 .navs,
 .navs-logo {
-    display: flex;
-    height: 40px;
-    background-color: var(--surface-color);
-    align-items: center;
-    padding: 0 12px;
-    border-radius: var(--nav-item-radius);
-    color: var(--text-color);
+    color: inherit;
     text-decoration: none;
 }
 
-.navs-logo {
-    padding: 0 3px;
+.navs {
+    padding-block: 6px;
+    font-size: 0.9rem;
 }
 
 .navs:hover,
-.navs-logo:hover {
-    background-color: var(--hover-color);
-}
-
 .navs[aria-current="page"] {
+    color: inherit;
     text-decoration: underline;
 }
 
-#logo-text {
-    max-width: 0;
-    overflow: hidden;
-    opacity: 0;
-    white-space: nowrap;
-    transition: max-width 180ms ease, opacity 180ms ease;
+.navs-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: auto;
+    font: 1.55rem var(--heading-family);
 }
 
-#logo:hover #logo-text,
-#logo:focus-within #logo-text {
-    max-width: 120px;
-    opacity: 1;
+.navs-logo:hover {
+    color: inherit;
+}
+
+.navs-logo img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+@media (max-width: 700px) {
+    .navs-logo {
+        flex-basis: 100%;
+        margin-bottom: 4px;
+    }
 }

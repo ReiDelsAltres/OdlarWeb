@@ -9,24 +9,28 @@
     <link rel="stylesheet" href="Stheme.css">
     <link rel="stylesheet" href="Snavs.css">
     <link rel="stylesheet" href="SBody.css">
+    <link rel="stylesheet" href="SForest.css">
+    <link rel="stylesheet" href="SComponents.css">
+    <link rel="stylesheet" href="SShop.css">
 
+    <script src="source/forest.js" defer></script>
     <script src="source/nav.js" defer></script>
     <script src="source/shop.js" defer></script>
 </head>
 
 <body>
-    <div class="navbar" id="menu">
-        <a id="logo" class="navs-logo" href="index.html">
+    <nav class="navbar" id="menu" aria-label="Основное меню">
+        <a id="logo" class="navs-logo" aria-label="ForeSTore — главная" href="index.html">
             <img src="assets/logo.png" width="35" height="35" alt="">
-            <span id="logo-text">Главная</span>
+            <span>ForeSTore</span>
         </a>
-    </div>
+    </nav>
     <main class="page">
         <h1>Саженцы</h1>
         <p id="status" role="status">Загрузка товаров…</p>
         <form id="order-form" method="post" hidden>
             <fieldset>
-                <div id="products"></div>
+                <div id="products" class="catalog-grid"></div>
                 <div class="order">
                     <output id="total">Итого 0 AZN</output>
                     <label for="email">Email для заказа</label>

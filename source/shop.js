@@ -22,16 +22,27 @@ async function loadProducts() {
     const quantities = [];
     for (const product of products) {
         const item = document.createElement('article');
-        item.className = 'product';
+        item.className = 'catalog-card product';
+
+        const image = document.createElement('img');
+        image.className = 'catalog-image';
+        image.src = product.image;
+        image.alt = '';
+        image.loading = 'lazy';
+
+        const content = document.createElement('div');
+        content.className = 'catalog-content';
 
         const name = document.createElement('h2');
         name.textContent = product.name;
         const price = document.createElement('span');
+        price.className = 'product-price';
         price.textContent = priceText(product.price);
 
         const label = document.createElement('label');
         label.textContent = 'Количество';
         const quantity = document.createElement('input');
+        quantity.className = 'field';
         quantity.type = 'number';
         quantity.name = 'quantity[' + product.id + ']';
         quantity.min = 0;
@@ -39,7 +50,8 @@ async function loadProducts() {
         quantity.value = 0;
 
         label.appendChild(quantity);
-        item.append(name, price, label);
+        content.append(name, price, label);
+        item.append(image, content);
         productsList.appendChild(item);
         quantities.push(quantity);
     }

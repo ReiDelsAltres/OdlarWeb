@@ -1,0 +1,48 @@
+.about-panel {
+    max-width: 640px;
+    padding: clamp(20px, 4vw, 38px);
+    border-radius: var(--panel-radius);
+    background: var(--surface-color);
+}
+
+.about-intro {
+    margin: 0 0 20px;
+}
+
+.about-motion {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    gap: 6px;
+    color: var(--muted-color);
+    cursor: pointer;
+}
+
+.about-motion input {
+    accent-color: var(--accent-color);
+}
+
+.about-credits {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.about-credits summary {
+    width: fit-content;
+    color: var(--link-color);
+    cursor: pointer;
+}
+
+.about-credits h2 {
+    margin-top: 22px;
+    font-size: 1.3rem;
+}
+
+.about-credits ul {
+    padding-left: 1.2em;
+}
+
+.about-credits li + li {
+    margin-top: 6px;
+}
