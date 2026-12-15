@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OdlarWeb</title>
+    <link rel="stylesheet" href="Stheme.css">
+    <link rel="stylesheet" href="Snavs.css">
+    <link rel="stylesheet" href="SBody.css">
+    <link rel="stylesheet" href="SLogin.css">
+
+    <script src="source/nav.js" defer></script>
+    <script src="source/login.js" defer></script>
+</head>
+
+<body>
+    <div class="navbar" id="menu">
+        <a id="logo" class="navs-logo" href="index.html">
+            <img src="/assets/logo.png" width="35" height="35" alt="Logo">
+            <span id="logo-text">Главная</span>
+        </a>
+    </div>
+    <div class="page">
+        <div class="login-container">
+            <h1>LogIn</h1>
+
+            <form id="registration-form">
+                <input class="field" type="email" name="email" placeholder="Email" required>
+                <input class="field" type="password" name="password" placeholder="Пароль" minlength="6" required>
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+
+            <p id="status" role="status"></p>
+
+            <h2>Список пользователей</h2>
+            <ul id="users"></ul>
+        </div>
+    </div>
+</body>
+
+</html>

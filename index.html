@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OdlarWeb</title>
+
+    <link rel="stylesheet" href="Stheme.css">
+    <link rel="stylesheet" href="Snavs.css">
+    <link rel="stylesheet" href="SBody.css">
+    <link rel="stylesheet" href="SCarousel.css">
+
+    <script src="source/nav.js" defer></script>
+    <script src="source/trees.js" defer></script>
+</head>
+
+<body>
+    <div class="navbar" id="menu">
+        <a id="logo" class="navs-logo" href="index.html">
+            <img src="/assets/logo.png" width="35" height="35" alt="Logo">
+            <span id="logo-text">Главная</span>
+        </a>
+    </div>
+    <div class="page">
+        <div class="name">ForeSTore</div>
+    </div>
+    <div class="page">
+        <div class="best-name">Лучшие продажи:</div>
+        <div class="container">
+            <div class="view">
+                <div class="slider" id="best-sellers">
+                </div>
+            </div>
+            <button class="prev"> < </button>
+            <button class="next"> > </button>
+        </div>
+        <script>
+            const view = document.querySelector('.view');
+            const slider = document.querySelector('.slider');
+            const prev = document.querySelector('.prev');
+            const next = document.querySelector('.next');
+            const num = slider.children.length;
+            const time = '1s'; //set this to the time you want the sliding to next one to take
+            let itemI = 0; // this is the index of the item that is the leftmost in the view
+            view.style.setProperty('--itemI', itemI);
+            slider.style.setProperty('--time', time);
+            prev.addEventListener('click', function () {
+                if (itemI > 0) {
+                    itemI--;
+                    view.style.setProperty('--itemI', itemI);
+                } else {
+                    itemI = num / 2;
+                    view.style.setProperty('--itemI', itemI);
+                    slider.style.transition = "left 0s";
+                    requestAnimationFrame(function () {
+                        itemI--;
+                        slider.style.transition = "left var(--time)";
+                        view.style.setProperty('--itemI', itemI);
+                    });
+                }
+            });
+            next.addEventListener('click', function () {
+                if (itemI != (num / 2)) {
+                    itemI++;
+                    slider.style.transition = "left var(--time)";
+                    view.style.setProperty('--itemI', itemI);
+                } else {
+                    itemI = 0;
+                    view.style.setProperty('--itemI', itemI);
+                    slider.style.transition = "left 0s";
+                    requestAnimationFrame(function () {
+                        itemI++;
+                        slider.style.transition = "left var(--time)";
+                        view.style.setProperty('--itemI', itemI);
+                    });
+                }
+            });
+        </script>
+    </div>
+    <div class="page">
+        <div>
+            <div id="trees" aria-live="polite">
+                <p class="trees-status">Загрузка деревьев…</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

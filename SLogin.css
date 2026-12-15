@@ -1,0 +1,25 @@
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+#registration-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.field {
+    background-color: honeydew;
+    border-radius: 7px;
+    border-block: none;
+    border-inline-start-width: thick;
+
+    width: 300px;
+    height: 25px;
+
+    font-size: large;
+}
