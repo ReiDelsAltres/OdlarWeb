@@ -1,24 +1,24 @@
 .page {
     background-color: var(--bg-color);
-    border-radius: 10px;
-    margin: 10px 0;
-    padding: clamp(14px, 4vw, 28px);
-    color: #262626;
+    border-radius: var(--panel-radius);
+    margin: var(--page-margin);
+    padding: var(--page-padding);
+    color: var(--text-color);
 }
 
 .page h1 {
     margin: 0 0 20px;
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-size: var(--title-size);
 }
 
 .page h2 {
     margin: 0 0 14px;
-    font-size: 1.25rem;
+    font-size: var(--subtitle-size);
 }
 
 .page .name {
     margin-bottom: 6px;
-    font-size: clamp(2.4rem, 7vw, 3.5rem);
+    font-size: var(--brand-size);
     text-align: center;
 }
 
@@ -43,8 +43,8 @@
     width: 100%;
     height: clamp(210px, 45vw, 480px);
     object-fit: contain;
-    background-color: #262626;
-    border-radius: 10px;
+    background-color: var(--canvas-color);
+    border-radius: var(--panel-radius);
 }
 
 .carousel figcaption {
@@ -69,14 +69,14 @@
 #products {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 14px;
+    gap: var(--card-gap);
 }
 
 .tree-card,
 .product {
     overflow: hidden;
-    background: #E2E8CE;
-    border-radius: 10px;
+    background: var(--surface-color);
+    border-radius: var(--panel-radius);
 }
 
 .tree-card img {
@@ -84,7 +84,7 @@
     width: 100%;
     height: 220px;
     object-fit: cover;
-    background: #d2dccb;
+    background: var(--image-color);
 }
 
 .tree-card-content,
@@ -94,7 +94,7 @@
 
 .tree-card p {
     margin: 0 0 10px;
-    line-height: 1.5;
+    line-height: var(--line-height);
 }
 
 .trees-status {
@@ -121,8 +121,8 @@
 
 .order {
     display: grid;
-    gap: 7px;
-    max-width: 310px;
+    gap: var(--form-gap);
+    max-width: var(--form-width);
     margin-top: 20px;
 }
 
@@ -134,19 +134,20 @@
 .product input,
 .page button {
     box-sizing: border-box;
-    padding: 6px 8px;
+    padding: var(--control-padding);
     font: inherit;
-    border: 1px solid #586551;
-    border-radius: 7px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--control-radius);
 }
 
 .field,
 .product input {
-    background: honeydew;
+    background: var(--field-color);
+    color: var(--text-color);
 }
 
 .page button {
-    background: #E2E8CE;
+    background: var(--surface-color);
     color: inherit;
     cursor: pointer;
 }
@@ -156,14 +157,62 @@
 }
 
 .page button:disabled {
-    opacity: 0.55;
+    opacity: var(--disabled-opacity);
     cursor: default;
 }
 
 .page a {
-    color: #293b25;
+    color: var(--link-color);
 }
 
 #status:empty {
     margin: 0;
+}
+
+.calculator-example {
+    width: 200px;
+    border: 1px solid var(--calculator-outline-color);
+}
+
+.calculator-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.calculator-fields input {
+    color: var(--text-color);
+    background: var(--field-color);
+    border-color: var(--border-color);
+}
+
+.calculator-fields input[name="firstnum"] {
+    margin-left: 23px;
+}
+
+.calculator-fields input[name="secondnum"] {
+    margin-left: 1px;
+}
+
+.calculator-submit {
+    margin-left: 99px;
+    width: 185px;
+}
+
+.calculator-result {
+    display: flex;
+    height: 40px;
+    width: 282px;
+    border: 1px solid var(--text-color);
+    background: var(--calculator-result-color);
+    margin-top: 2px;
+}
+
+.calculator-result span {
+    margin: auto;
+}
+
+.calculator-result span:first-child {
+    margin-left: 5px;
+    width: 10px;
 }

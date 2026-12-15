@@ -1,27 +1,21 @@
-:root {
-    font-family: system-ui, sans-serif;
-    color: #E2E8CE;
-    background: #262626;
-}
-
 .navbar {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
     background-color: var(--bg-color);
     padding: 4px 10px;
-    border-radius: 20px;
+    border-radius: var(--nav-radius);
 }
 
 .navs,
 .navs-logo {
     display: flex;
     height: 40px;
-    background-color: #E2E8CE;
+    background-color: var(--surface-color);
     align-items: center;
     padding: 0 12px;
-    border-radius: 40px;
-    color: #262626;
+    border-radius: var(--nav-item-radius);
+    color: var(--text-color);
     text-decoration: none;
 }
 

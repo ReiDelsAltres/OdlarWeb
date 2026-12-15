@@ -1,4 +1,35 @@
 :root {
+    --canvas-color: #262626;
     --bg-color: #ACBFA4;
-    --hover-color: #FF7F11
+    --surface-color: #E2E8CE;
+    --text-color: #262626;
+    --link-color: #293B25;
+    --field-color: honeydew;
+    --border-color: #586551;
+    --image-color: #D2DCCB;
+    --hover-color: #FF7F11;
+    --calculator-outline-color: #F00;
+    --calculator-result-color: #FFF;
+
+    --font-family: system-ui, sans-serif;
+    --title-size: clamp(1.8rem, 4vw, 2.6rem);
+    --subtitle-size: 1.25rem;
+    --brand-size: clamp(2.4rem, 7vw, 3.5rem);
+    --line-height: 1.5;
+
+    --panel-radius: 10px;
+    --control-radius: 7px;
+    --nav-radius: 20px;
+    --nav-item-radius: 40px;
+    --page-margin: 10px 0;
+    --page-padding: clamp(14px, 4vw, 28px);
+    --card-gap: 14px;
+    --form-width: 310px;
+    --form-gap: 7px;
+    --control-padding: 6px 8px;
+    --disabled-opacity: 0.55;
+
+    font-family: var(--font-family);
+    color: var(--surface-color);
+    background: var(--canvas-color);
 }
