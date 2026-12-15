@@ -4,7 +4,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>OdlarWeb</title>
+    <title>Регистрация — ForeSTore</title>
+
     <link rel="stylesheet" href="Stheme.css">
     <link rel="stylesheet" href="Snavs.css">
     <link rel="stylesheet" href="SBody.css">
@@ -17,26 +18,23 @@
 <body>
     <div class="navbar" id="menu">
         <a id="logo" class="navs-logo" href="index.html">
-            <img src="/assets/logo.png" width="35" height="35" alt="Logo">
+            <img src="assets/logo.png" width="35" height="35" alt="">
             <span id="logo-text">Главная</span>
         </a>
     </div>
-    <div class="page">
+    <main class="page">
         <div class="login-container">
-            <h1>LogIn</h1>
-
-            <form id="registration-form">
-                <input class="field" type="email" name="email" placeholder="Email" required>
-                <input class="field" type="password" name="password" placeholder="Пароль" minlength="6" required>
+            <h1>Регистрация</h1>
+            <form id="registration-form" method="post">
+                <label for="email">Email</label>
+                <input class="field" id="email" type="email" name="email" autocomplete="email" required>
+                <label for="password">Пароль</label>
+                <input class="field" id="password" type="password" name="password" autocomplete="new-password" minlength="6" maxlength="72" required>
                 <button type="submit">Зарегистрироваться</button>
             </form>
-
             <p id="status" role="status"></p>
-
-            <h2>Список пользователей</h2>
-            <ul id="users"></ul>
         </div>
-    </div>
+    </main>
 </body>
 
 </html>

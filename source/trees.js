@@ -1,98 +1,90 @@
-async function bestSellers() {
-    const container = document.querySelector('#best-sellers');
-    if (!container) return;
+const treesList = document.querySelector('#trees');
+const slide = document.querySelector('#slide');
+
+function treeImage(tree) {
+    const image = document.createElement('img');
+    image.src = tree.image;
+    image.alt = tree.name;
+    return image;
+}
+
+function photoLink(tree) {
+    const link = document.createElement('a');
+    link.href = tree.source;
+    link.textContent = 'Фото и лицензия';
+    return link;
+}
+
+async function loadTrees(container, resource, render) {
+    const status = container.querySelector('.trees-status');
 
     try {
-        const response = await fetch('source/php/api.php?resource=best-sellers');
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const trees = await response.json();
+        const response = await fetch('source/php/api.php?resource=' + resource);
+        if (!response.ok) throw new Error();
 
-        container.replaceChildren();
+        const trees = await response.json();
         if (!trees.length) {
-            const status = document.createElement('p');
-            status.className = 'trees-status';
             status.textContent = 'Деревья пока не добавлены.';
-            container.appendChild(status);
             return;
         }
 
-        for (const tree of trees) {
-            const card = document.createElement('article');
-            card.className = 'tree-card';
-
-            const image = document.createElement('img');
-            image.src = tree.image;
-            image.alt = tree.name;
-            image.loading = 'lazy';
-            image.decoding = 'async';
-
-            const content = document.createElement('div');
-            content.className = 'tree-card-content ';
-            const title = document.createElement('h2');
-            title.textContent = tree.name;
-            const description = document.createElement('p');
-            description.textContent = tree.description;
-
-            content.append(title, description);
-            card.append(image, content);
-            container.appendChild(card);
-        }
-    } catch (error) {
-        console.error('Ошибка загрузки деревьев:', error);
-        const status = document.createElement('p');
-        status.className = 'trees-status';
+        render(trees);
+    } catch {
         status.textContent = 'Не удалось загрузить деревья.';
-        container.replaceChildren(status);
     }
 }
 
-async function loadTrees() {
-    const container = document.querySelector('#trees');
-    if (!container) return;
+function showTrees(trees) {
+    treesList.replaceChildren();
 
-    try {
-        const response = await fetch('source/php/api.php?resource=trees');
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const trees = await response.json();
+    for (const tree of trees) {
+        const card = document.createElement('article');
+        card.className = 'tree-card';
 
-        container.replaceChildren();
-        if (!trees.length) {
-            const status = document.createElement('p');
-            status.className = 'trees-status';
-            status.textContent = 'Деревья пока не добавлены.';
-            container.appendChild(status);
-            return;
-        }
+        const image = treeImage(tree);
+        image.loading = 'lazy';
 
-        for (const tree of trees) {
-            const card = document.createElement('article');
-            card.className = 'tree-card';
+        const content = document.createElement('div');
+        content.className = 'tree-card-content';
 
-            const image = document.createElement('img');
-            image.src = tree.image;
-            image.alt = tree.name;
-            image.loading = 'lazy';
-            image.decoding = 'async';
+        const title = document.createElement('h2');
+        title.textContent = tree.name;
+        const description = document.createElement('p');
+        description.textContent = tree.description;
 
-            const content = document.createElement('div');
-            content.className = 'tree-card-content';
-            const title = document.createElement('h2');
-            title.textContent = tree.name;
-            const description = document.createElement('p');
-            description.textContent = tree.description;
-
-            content.append(title, description);
-            card.append(image, content);
-            container.appendChild(card);
-        }
-    } catch (error) {
-        console.error('Ошибка загрузки деревьев:', error);
-        const status = document.createElement('p');
-        status.className = 'trees-status';
-        status.textContent = 'Не удалось загрузить деревья.';
-        container.replaceChildren(status);
+        content.append(title, description, photoLink(tree));
+        card.append(image, content);
+        treesList.appendChild(card);
     }
 }
 
-loadTrees();
-bestSellers();
+function showCarousel(trees) {
+    const prev = document.querySelector('#prev');
+    const next = document.querySelector('#next');
+    const figure = document.createElement('figure');
+    const caption = document.createElement('figcaption');
+    const title = document.createElement('span');
+    const image = document.createElement('img');
+    let index = 0;
+
+    function showSlide(step) {
+        index = (index + step + trees.length) % trees.length;
+        const tree = trees[index];
+
+        image.src = tree.image;
+        image.alt = tree.name;
+        title.textContent = tree.name;
+        caption.replaceChildren(title, photoLink(tree));
+    }
+
+    showSlide(0);
+    figure.append(image, caption);
+    slide.replaceChildren(figure);
+
+    prev.disabled = next.disabled = trees.length < 2;
+    prev.addEventListener('click', () => showSlide(-1));
+    next.addEventListener('click', () => showSlide(1));
+}
+
+if (treesList) loadTrees(treesList, 'trees', showTrees);
+if (slide) loadTrees(slide, 'products', showCarousel);

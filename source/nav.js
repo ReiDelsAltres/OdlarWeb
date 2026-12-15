@@ -1,31 +1,24 @@
 const menuList = document.querySelector('#menu');
-const logo = document.querySelector("#logo");
-
-logo.addEventListener("hover", async event => {
-    event.preventDefault();
-
-    let text = event.target.querySelector("#logo-text");
-    text.style.display = "block";
-});
 
 async function loadMenu() {
     const response = await fetch('/source/php/api.php?resource=menu');
-    const menus = await response.json();
+    if (!response.ok) throw new Error('Не удалось загрузить меню.');
 
-    if (!response.ok) {
-        throw new Error(menus.message);
-    }
+    const menu = await response.json();
+    for (const page of menu) {
+        const link = document.createElement('a');
+        link.className = 'navs';
+        link.href = page.link;
+        link.textContent = page.title;
 
-    for (const menu of menus) {
-        const item = document.createElement('div');
-        item.classList.add('navs', 'navbar-scondary');
-        item.innerHTML = `<a href="${menu.link}">${menu.title}</a>`;
-        menuList.appendChild(item);
+        if (link.pathname === location.pathname) {
+            link.setAttribute('aria-current', 'page');
+        }
+
+        menuList.appendChild(link);
     }
 }
 
 if (menuList) {
-    loadMenu().catch(error => {
-        console.error("Ошибка загрузки меню:", error);
-    });
+    loadMenu().catch(error => console.error(error));
 }
